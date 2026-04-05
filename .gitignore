@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Empty placeholder files (used only to track empty folders locally)
+.gitkeep
+
+*storybook.log
+storybook-static

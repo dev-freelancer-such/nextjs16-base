@@ -1,0 +1,28 @@
+.rainbow-btn-pulse {
+  animation: rainbow-pulse-scale 1.2s ease-in-out infinite;
+}
+
+.rainbow-btn-border {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 300%;
+  aspect-ratio: 1 / 1;
+  translate: -50% -50%;
+  background: conic-gradient(
+    from 0deg,
+    #ff0000 0deg,
+    #ff8800 51.4deg,
+    #ffff00 102.9deg,
+    #00dd44 154.3deg,
+    #0088ff 205.7deg,
+    #9900ff 257.1deg,
+    #ff00cc 308.6deg,
+    #ff0000 360deg
+  );
+  animation: rainbow-rotate 1.8s linear infinite;
+}
+
+.rainbow-btn-shine {
+  animation: rainbow-shine 2.2s linear infinite;
+}

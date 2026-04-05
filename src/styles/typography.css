@@ -1,6 +1,14 @@
 /* ============================================
-   Typography — headings, body, links, prose
+   Typography — base styles dùng tokens
    ============================================ */
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+  letter-spacing: var(--letter-spacing-normal);
+}
 
 h1,
 h2,
@@ -8,31 +16,47 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: 700;
-  line-height: 1.2;
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
 }
 
 h1 {
-  font-size: var(--text-4xl);
+  font-size: var(--text-5xl);
+  font-weight: var(--font-weight-extrabold);
 }
 h2 {
-  font-size: var(--text-3xl);
+  font-size: var(--text-4xl);
 }
 h3 {
-  font-size: var(--text-2xl);
+  font-size: var(--text-3xl);
 }
 h4 {
-  font-size: var(--text-xl);
+  font-size: var(--text-2xl);
 }
 h5 {
-  font-size: var(--text-lg);
+  font-size: var(--text-xl);
 }
 h6 {
-  font-size: var(--text-base);
+  font-size: var(--text-lg);
 }
 
 p {
-  line-height: 1.7;
+  line-height: var(--line-height-prose);
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+small {
+  font-size: var(--text-sm);
+  line-height: var(--line-height-normal);
 }
 
 /* Prose — long-form content (blog, docs) */

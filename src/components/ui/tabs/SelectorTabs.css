@@ -1,0 +1,168 @@
+/*
+ * SelectorTabs — dark nav bar with a floating colored circle selector
+ *
+ * Key trick: .sel-selector uses border: 19px solid #181818 (same as nav bg)
+ * so the ring blends in, and the radial-gradient inside shows only the
+ * colored dot + white glow ring floating above the bar.
+ */
+
+/* ── Nav container ──────────────────────────────────────────────────────────── */
+.sel-tabs {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  position: relative;
+  height: 120px;
+  padding: 0 29px 10px;
+  width: 100%;
+}
+
+/* Dark rounded bar background */
+.sel-tabs::before {
+  content: "";
+  width: 100%;
+  height: 120px;
+  background: #181818;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  border-radius: 20px;
+  z-index: 0;
+  box-shadow: 1px 1px 2px 0px rgba(255, 255, 255, 0.15);
+}
+
+/* ── Tab items ──────────────────────────────────────────────────────────────── */
+.sel-tab-item {
+  flex: 1;
+  height: 80px;
+  margin: 10px 10px 20px;
+  position: relative;
+  transition: height 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  z-index: 2;
+}
+
+.sel-tab-item--active {
+  height: 100px;
+}
+
+/* Icon: absolutely positioned at top:36px so it rises into the selector
+   when the button grows from 100px→130px on active.                     */
+/* inactive icon: top = SELECTOR_CENTER_TOP(36.5) - nav_margin(10) - padding_bottom_approx(10) - icon_half(11) ≈ 5px
+   but button aligns flex-end so button top = 150 - 20(margin-bot) - 100(h) = 30px
+   icon center in nav = 30 + top + 11 → solve for top: 36.5 = 30 + top + 11 → top = -4.5, use 0 */
+.sel-tab-icon {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%) scale(1.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b0bfd8;
+  transition:
+    color 0.5s,
+    filter 0.5s ease;
+}
+
+.sel-tab-item:hover .sel-tab-icon {
+  color: #fff;
+  filter: brightness(1.5) drop-shadow(0 0 4px #fff);
+}
+
+.sel-tab-item--active .sel-tab-icon {
+  color: #fff;
+  filter: brightness(1.5) drop-shadow(0 0 3px var(--sel));
+}
+
+/* Active icon overlay — absolutely positioned to nav, centered on selector */
+.sel-tab-icon--active {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(1.4);
+  z-index: 5;
+  color: #fff;
+  filter: brightness(1.5) drop-shadow(0 0 3px var(--sel));
+  transition:
+    left 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+    filter 0.5s,
+    transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  pointer-events: none;
+}
+
+/* Label text pinned to button bottom */
+.sel-tab-label {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: sans-serif;
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #b0bfd8;
+  transition:
+    color 0.5s,
+    text-shadow 0.5s;
+}
+
+.sel-tab-item:hover .sel-tab-label {
+  color: #fff;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 10px #fff;
+}
+
+.sel-tab-item--active .sel-tab-label {
+  color: var(--sel);
+  text-shadow:
+    0 0 5px var(--sel),
+    0 0 10px var(--sel);
+}
+
+/* ── Selector circle ────────────────────────────────────────────────────────── */
+/* Three layered radial-gradients:
+   1. White glow ring around the colored dot
+   2. The colored dot (--hole color)
+   3. Dark circle base that blends into the nav bar
+   The border matches the nav bg → makes the ring appear "submerged" */
+.sel-selector {
+  /* content-box: border 19px is EXTRA → total rendered = 95 + 38 = 133px → protrudes above bar */
+  box-sizing: content-box;
+  width: 95px;
+  height: 95px;
+  position: absolute;
+  bottom: 38px;
+  z-index: 1;
+  border-radius: 100%;
+  border: 19px solid #181818;
+  transition: left 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  pointer-events: none;
+  /* Exact background from original example */
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      #fff8 30px,
+      #fff0 45px,
+      #fff 50px,
+      #fff0 50px 100%
+    ),
+    radial-gradient(circle at 50% 50%, var(--hole) 0 45px, #fff0 50px 100%),
+    radial-gradient(circle at 50% 75px, #181818 0 70px, #fff0 71px 100%);
+}
+
+/* Glowing pill tail under the selector */
+.sel-selector::after {
+  content: "";
+  position: absolute;
+  bottom: -80px;
+  width: 80px;
+  height: 10px;
+  background: #181818;
+  left: calc(50% - 40px);
+  border-radius: 5px 5px 15px 15px;
+  box-shadow: 0 -17px 35px 8px var(--hole);
+}

@@ -59,3 +59,28 @@
     opacity: 0.5;
   }
 }
+
+@keyframes rainbow-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rainbow-pulse-scale {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes rainbow-shine {
+  from {
+    transform: translateX(-200%) skewX(-15deg);
+  }
+  to {
+    transform: translateX(200%) skewX(-15deg);
+  }
+}

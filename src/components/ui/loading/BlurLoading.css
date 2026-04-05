@@ -1,0 +1,82 @@
+/* BlurLoading — staggered blur animation on each letter */
+
+.blur-loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blur-loading-inline {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blur-loading-text {
+  display: flex;
+  align-items: center;
+  height: 100px;
+  line-height: 100px;
+}
+
+.blur-loading-letter {
+  display: inline-block;
+  margin: 0 5px;
+  color: #fff;
+  font-family: "Quattrocento Sans", "Helvetica Neue", sans-serif;
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  animation: blur-letter 1.5s infinite linear alternate;
+}
+
+.blur-loading-letter:nth-child(1) {
+  animation-delay: 0s;
+}
+.blur-loading-letter:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.blur-loading-letter:nth-child(3) {
+  animation-delay: 0.4s;
+}
+.blur-loading-letter:nth-child(4) {
+  animation-delay: 0.6s;
+}
+.blur-loading-letter:nth-child(5) {
+  animation-delay: 0.8s;
+}
+.blur-loading-letter:nth-child(6) {
+  animation-delay: 1s;
+}
+.blur-loading-letter:nth-child(7) {
+  animation-delay: 1.2s;
+}
+.blur-loading-letter:nth-child(8) {
+  animation-delay: 1.4s;
+}
+.blur-loading-letter:nth-child(9) {
+  animation-delay: 1.6s;
+}
+.blur-loading-letter:nth-child(10) {
+  animation-delay: 1.8s;
+}
+.blur-loading-letter:nth-child(11) {
+  animation-delay: 2s;
+}
+.blur-loading-letter:nth-child(12) {
+  animation-delay: 2.2s;
+}
+
+@keyframes blur-letter {
+  0% {
+    filter: blur(0px);
+  }
+  100% {
+    filter: blur(4px);
+  }
+}
