@@ -1,8 +1,9 @@
+import { JsonLd } from "@/components/seo/JsonLd";
+import { siteConfig } from "@/config/site";
+import { WebsiteSchema } from "@/lib/schemas";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { siteConfig } from "@/config/site";
-import { JsonLd } from "@/components/seo/JsonLd";
-import { WebsiteSchema } from "@/lib/schemas";
+import { Toaster } from "sonner";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -65,6 +66,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col">
         <JsonLd data={WebsiteSchema({})} />
         {children}
+        <Toaster richColors position="top-right" />
       </body>
     </html>
   );
